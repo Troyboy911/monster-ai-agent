@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Admin Panel Design System */
+
+@layer base {
+  :root {
+    /* Modern Blue-Gray Palette */
+    --background: 220 15% 97%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Primary Brand Colors - Modern Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 55%;
+    --primary-muted: 217 91% 60% / 0.1;
+
+    /* Admin Specific Colors */
+    --admin-sidebar: 220 20% 14%;
+    --admin-sidebar-foreground: 220 15% 85%;
+    --admin-sidebar-active: 217 91% 60%;
+    --admin-sidebar-hover: 220 15% 18%;
+
+    /* Secondary Colors */
+    --secondary: 220 15% 95%;
+    --secondary-foreground: 220 15% 25%;
+    --secondary-hover: 220 15% 90%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 217 91% 60% / 0.05;
+    --accent-foreground: 217 91% 60%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 96%;
+    --ring: 217 91% 60%;
+
+    /* Success & Warning */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 95% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.8), hsl(220 15% 97% / 0.4));
+    --gradient-glass: linear-gradient(145deg, hsl(0 0% 100% / 0.1), hsl(220 15% 90% / 0.05));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 10px hsl(220 15% 15% / 0.08);
+    --shadow-medium: 0 4px 20px hsl(220 15% 15% / 0.12);
+    --shadow-strong: 0 8px 30px hsl(220 15% 15% / 0.16);
+    --shadow-glow: 0 0 20px hsl(217 91% 60% / 0.3);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode Admin Colors */
+    --background: 220 20% 8%;
+    --foreground: 220 15% 90%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 220 15% 90%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 220 15% 90%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 220 20% 8%;
+    --primary-hover: 217 91% 70%;
+
+    --admin-sidebar: 220 25% 6%;
+    --admin-sidebar-foreground: 220 15% 80%;
+    --admin-sidebar-active: 217 91% 65%;
+    --admin-sidebar-hover: 220 20% 12%;
+
+    --secondary: 220 20% 12%;
+    --secondary-foreground: 220 15% 80%;
+    --secondary-hover: 220 20% 16%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 217 91% 65% / 0.1;
+    --accent-foreground: 217 91% 65%;
+
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 220 20% 8%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 12%;
+    --ring: 217 91% 65%;
+
+    --success: 142 70% 50%;
+    --success-foreground: 220 20% 8%;
+    --warning: 38 95% 60%;
+    --warning-foreground: 220 20% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/20;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Glass Effect */
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: var(--gradient-glass);
+    border: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  /* Card with gradient background */
+  .gradient-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Animated gradient background */
+  .gradient-bg {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
